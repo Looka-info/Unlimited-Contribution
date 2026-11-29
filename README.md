@@ -1,6 +1,6 @@
 # ⏱️ Daily GitHub Contribution
 
-Automated repository updates every 24 hours using GitHub Actions.
+Automated repository updates every hour — running continuously, 24/7 — using GitHub Actions.
 
 ---
 
@@ -25,8 +25,8 @@ Automated repository updates every 24 hours using GitHub Actions.
 ### ⚙️ Automation
 
 - **Platform:** GitHub Actions
-- **Schedule:** `0 0 * * *`
-- **Execution:** 00:00 UTC / 05:00 PKT
+- **Schedule:** `0 * * * *`
+- **Execution:** Every hour, on the hour (UTC)
 - **Environment:** Ubuntu Latest
 - **Manual Trigger:** Available
 
@@ -47,4 +47,4 @@ README.md
 
 ---
 
-<sub>Automated with GitHub Actions · Updated daily</sub>
+<sub>Automated with GitHub Actions · Updated hourly · 24/7</sub>
