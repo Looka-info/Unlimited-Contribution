@@ -1,9 +1,8 @@
-
-name: Daily Contribution
+name: Hourly Contribution (24/7)
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,15 +21,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Update daily timer
+      - name: Update timer
         run: |
           python3 <<'PY'
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
           now = datetime.now(timezone.utc)
-          next_run = (now + timedelta(days=1)).replace(
-              hour=0, minute=0, second=0, microsecond=0
+          next_run = (now + timedelta(hours=1)).replace(
+              minute=0, second=0, microsecond=0
           )
 
           readme = Path("README.md")
@@ -40,14 +39,14 @@ jobs:
           end = "<!-- DAILY-TIMER-END -->"
 
           section = f"""<!-- DAILY-TIMER-START -->
-          ### ⏱️ Daily Contribution Timer
+          ### ⏱️ Contribution Timer (24/7)
 
           | Status | Information |
           |---|---|
-          | 🟢 Automation | Active |
+          | 🟢 Automation | Active — runs every hour, 24/7 |
           | 🕒 Last successful update | {now.strftime('%Y-%m-%d %H:%M:%S UTC')} |
           | 📅 Next scheduled run | {next_run.strftime('%Y-%m-%d %H:%M UTC')} |
-          | ⏳ Countdown | Approximately 24 hours after this update |
+          | ⏳ Countdown | Approximately 1 hour after this update |
 
           > **Refresh notice:** This is a static README snapshot, not a live countdown. GitHub updates it after each successful workflow run. Refresh the page to see the latest values.
 
@@ -72,5 +71,5 @@ jobs:
       - name: Commit and push
         run: |
           git add README.md .github/daily-update.txt
-          git commit -m "chore: update daily contribution timer" || exit 0
+          git commit -m "chore: update contribution timer" || exit 0
           git push
