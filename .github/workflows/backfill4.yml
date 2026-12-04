@@ -1,0 +1,40 @@
+name: Backfill Shade
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "Looka-info"
+          git config user.email "196147215+Looka-info@users.noreply.github.com"
+
+      - name: Boost random days to dark
+        run: |
+          for i in $(seq 370 -1 0); do
+            day=$(date -u -d "$i days ago" +%Y-%m-%d)
+            if [ $(( RANDOM % 3 )) -eq 0 ]; then
+              boost=$(( RANDOM % 6 + 5 ))
+              j=1
+              while [ $j -le $boost ]; do
+                hh=$(printf "%02d" $(( RANDOM % 12 + 8 )))
+                mm=$(printf "%02d" $(( RANDOM % 60 )))
+                ss=$(printf "%02d" $(( RANDOM % 60 )))
+                ts="$day $hh:$mm:$ss +0000"
+                GIT_AUTHOR_DATE="$ts" GIT_COMMITTER_DATE="$ts" git commit --allow-empty -m "activity: $day" > /dev/null
+                j=$(( j + 1 ))
+              done
+            fi
+          done
+          git push
