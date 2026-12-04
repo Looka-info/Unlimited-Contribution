@@ -1,0 +1,38 @@
+name: Backfill Random
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  random:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "Looka-info"
+          git config user.email "196147215+Looka-info@users.noreply.github.com"
+
+      - name: Add extra backdated commits
+        run: |
+          for i in $(seq 370 -1 0); do
+            day=$(date -u -d "$i days ago" +%Y-%m-%d)
+            extra=$(( RANDOM % 6 ))
+            j=1
+            while [ $j -le $extra ]; do
+              hh=$(printf "%02d" $(( RANDOM % 12 + 8 )))
+              mm=$(printf "%02d" $(( RANDOM % 60 )))
+              ss=$(printf "%02d" $(( RANDOM % 60 )))
+              ts="$day $hh:$mm:$ss +0000"
+              GIT_AUTHOR_DATE="$ts" GIT_COMMITTER_DATE="$ts" git commit --allow-empty -m "activity: $day" > /dev/null
+              j=$(( j + 1 ))
+            done
+          done
+          git push
